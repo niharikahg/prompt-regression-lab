@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: prompt-regression-lab
+Version: 0.2.0
+Summary: Prompt regression evaluation for a support email classifier
+Requires-Python: >=3.11
+Requires-Dist: openai<3,>=1.68
+Requires-Dist: pydantic<3,>=2.7
+Requires-Dist: PyYAML<7,>=6.0

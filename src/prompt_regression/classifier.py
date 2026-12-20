@@ -47,14 +47,16 @@ def classify_email(email_text: str, prompt: PromptConfig, model: str = "gpt-4o-m
     examples = "\n\nFew-shot examples:\n" + "\n".join(
         f"Email: {item['input']}\nOutput: {item['output']}" for item in prompt.few_shot_examples
     ) if prompt.few_shot_examples else ""
-    response = OpenAI().responses.parse(
-        model=model,
-        input=[
-            {"role": "system", "content": prompt.system_prompt + examples},
-            {"role": "user", "content": email_text},
-        ],
-        text_format=Classification,
-    )
-    if response.output_parsed is None:
+    client = OpenAI(max_retries=6)  # retries honor the server's retry-after on rate limits
+    messages = [
+        {"role": "system", "content": prompt.system_prompt + examples},
+        {"role": "user", "content": email_text},
+    ]
+    # Chat Completions works with any OpenAI-compatible endpoint (GitHub Models, Ollama, OpenAI).
+    # Set OPENAI_BASE_URL to point the client at another provider.
+    parse = getattr(client.chat.completions, "parse", None) or client.beta.chat.completions.parse
+    completion = parse(model=model, messages=messages, response_format=Classification)
+    parsed = completion.choices[0].message.parsed
+    if parsed is None:
         raise RuntimeError("Model did not return a structured classification")
-    return response.output_parsed
+    return parsed
