@@ -35,7 +35,7 @@ export OPENAI_API_KEY="your-key"
 PYTHONPATH=src python -m prompt_regression
 ```
 
-Select another prompt/model/dataset with `--prompt`, `--model`, and `--dataset`. The default report is written to `reports/email-evaluation.html` (reports are ignored by git).
+Select another prompt/model/dataset with `--prompt`, `--model`, and `--dataset`. The default report is written to `reports/email-evaluation.html`. Generated reports are tracked in git; review them before committing because they contain the evaluated case inputs and model outputs.
 
 ## Scoring and regression checks
 

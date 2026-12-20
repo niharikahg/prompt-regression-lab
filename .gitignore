@@ -2,5 +2,5 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
-reports/
+reports/.DS_Store
 data/baseline.json
